@@ -6,10 +6,12 @@ My personal agent skills for daily work, for Claude Code. Inspired by [mattpococ
 **Model-invoked** (the agent can fire them from their description; you can also type them)
 
 - **[ask-and-answer](./skills/ask-and-answer/SKILL.md)**: Interview me about a plan or decision in rounds of numbered questions, each with a recommended answer and reasoning, until every branch is resolved.
+- **[domain-modeling](./skills/domain-modeling/SKILL.md)**: Build and sharpen a project's domain model: challenge terms, test them with scenarios, and write `GLOSSARY.md` and ADRs as decisions settle. The format rules live in side files (`GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`) that load only when needed.
 
 **User-invoked** (only I can fire them, by typing the name)
 
 - **[qa-me](./skills/qa-me/SKILL.md)**: A one-line wrapper that calls `ask-and-answer`.
+- **[idea](./skills/idea/SKILL.md)**: A wrapper that calls `ask-and-answer` and `domain-modeling`, so the interview writes the glossary and ADRs as it goes.
 
 ## How it is built
 
@@ -21,6 +23,14 @@ My personal agent skills for daily work, for Claude Code. Inspired by [mattpococ
 ```
 skills/
   ask-and-answer/
+    SKILL.md
+    agents/openai.yaml
+  domain-modeling/
+    SKILL.md
+    GLOSSARY-FORMAT.md
+    ADR-FORMAT.md
+    agents/openai.yaml
+  idea/
     SKILL.md
     agents/openai.yaml
   qa-me/
