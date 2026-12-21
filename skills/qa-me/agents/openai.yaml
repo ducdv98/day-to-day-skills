@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Me"
+  short_description: "Interview me to sharpen a plan or design"
+policy:
+  allow_implicit_invocation: false
