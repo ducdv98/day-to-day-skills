@@ -20,7 +20,8 @@ Explore, present what you found, confirm with the user, then write.
 
 Read whatever exists; assume nothing:
 
-- `CLAUDE.md` and `AGENTS.md` at the repo root: which exists, and does either already have an `## Agent skills` section?
+- `AGENTS.md` and `CLAUDE.md` at the repo root: which exist, does either already have an `## Agent skills` section, and does `CLAUDE.md` already load `AGENTS.md` (an `@AGENTS.md` line, or one file is a symlink to the other)?
+- `AGENTS.override.md` at the repo root: Codex reads it instead of `AGENTS.md`.
 - `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file is a glossary of domain terms (not an agent context file), offer to `git mv` it to its `GLOSSARY` name.
 - `docs/adr/` and any `src/*/docs/adr/` directories.
 - `docs/agents/`: this skill's prior output.
@@ -50,7 +51,7 @@ The defaults are each role's name used as its label. Only on **no** (usually bec
 
 Show the user a draft of:
 
-- The `## Agent skills` block for `CLAUDE.md` / `AGENTS.md` (selection rules in step 4).
+- The `## Agent skills` block for `AGENTS.md`, and any change to `CLAUDE.md` (rules in step 4).
 - `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, and `docs/agents/domain.md`.
 - The `.gitignore` change, if Section A's answer requires one.
 
@@ -58,13 +59,14 @@ Let them edit before writing.
 
 ### 4. Write
 
-**Pick the file to edit:**
+**Put the block where both agents read it.** Codex reads `AGENTS.md` and, by default, never `CLAUDE.md`. Claude Code reads `CLAUDE.md`, which can import `AGENTS.md`. So the block lives in `AGENTS.md` only:
 
-- If `CLAUDE.md` exists, edit it.
-- Else if `AGENTS.md` exists, edit it.
-- If neither exists, ask the user which to create.
+1. **`AGENTS.md`**: write the block here, creating the file if needed. If an `## Agent skills` block exists, update it in place.
+2. **`CLAUDE.md`**: make sure it loads `AGENTS.md`. If it doesn't already, add an `@AGENTS.md` line at the top, creating the file if needed. If it has its own `## Agent skills` block, remove that block, since the import now supplies it.
 
-Edit only the file that already exists; never create the other one beside it. If an `## Agent skills` block exists, update it in place and leave the surrounding sections untouched.
+If the two files are symlinked together, edit the real file once and add no import. If `AGENTS.override.md` exists, tell the user Codex will skip `AGENTS.md`, and ask whether to put the block there as well.
+
+Leave all other content in these files untouched. If `CLAUDE.md` and `AGENTS.md` both have content and aren't linked yet, point out in step 3 that the import makes Claude Code read all of `AGENTS.md`, and flag anything in the two that conflicts.
 
 The block:
 

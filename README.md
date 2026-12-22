@@ -33,7 +33,34 @@ Update, then start a new session:
 codex plugin marketplace upgrade ducdv98
 ```
 
-Installed skills carry the plugin's prefix, e.g. `d2d-skills:implement`. Then run `setup-d2d-skills` once in each repo you work in.
+**Set up each repo**
+
+Installed skills carry the plugin's prefix. Run the setup skill once in each repo you work in:
+
+- **Claude Code:** type `/d2d-skills:setup-d2d-skills`.
+- **Codex:** open `/skills` or type `$`, then select `d2d-skills:setup-d2d-skills`.
+
+Every other skill is started the same way, e.g. `d2d-skills:implement`.
+
+## Workflow
+
+[![Workflow diagram: an idea goes through an interview, a spec and tickets to implement; an incoming issue goes through triage; a hard bug goes to debugging](./docs/workflow.jpg)](./docs/workflow.jpg)
+
+Blue skills start only when you type their name; the agent can start green ones too. Solid arrows are the usual next step, and dotted arrows are one skill calling another.
+
+First, run `setup-d2d-skills` once per repo: `to-spec`, `to-tickets` and `triage` stop without the config it writes. Then start from what you have:
+
+- **A new idea or plan**
+  1. `idea` interviews you and writes the glossary and ADRs as decisions settle. Use `qa-me` for the interview alone.
+  2. `to-spec` turns that conversation into a spec.
+  3. `to-tickets` splits the spec into vertical slices, each listing what blocks it. For small work, skip this and give the spec straight to `implement`.
+  4. `implement` builds each ticket with `tdd`, commits, reviews its own commits with `code-review`, commits any fixes, and marks the ticket done.
+- **An incoming issue:** `triage` checks the claim, interviews you if the request is vague, and labels the issue. Once it is `ready-for-agent`, pass it to `implement`. The other outcomes (`needs-info`, `ready-for-human`, `wontfix`) are not in the diagram.
+- **A hard bug or slowdown:** `debugging` builds a command that fails on the bug, finds the cause, fixes it, and calls `tdd` for the regression test.
+
+No skill can start a blue one, so you type each of those steps yourself.
+
+To change the diagram, edit [docs/workflow.tldraw](./docs/workflow.tldraw) in the tldraw desktop app, then export it over `docs/workflow.jpg`.
 
 ## Skills
 
@@ -48,7 +75,7 @@ Installed skills carry the plugin's prefix, e.g. `d2d-skills:implement`. Then ru
 
 **User-invoked** (only I can fire them, by typing the name)
 
-- **[setup-d2d-skills](./skills/setup-d2d-skills/SKILL.md)**: Run once per repo. Writes `docs/agents/` config (local issue tracker under `.scratch/`, triage labels, domain doc rules) and points `CLAUDE.md` / `AGENTS.md` at it. Ported from `setup-matt-pocock-skills`, local tracker only.
+- **[setup-d2d-skills](./skills/setup-d2d-skills/SKILL.md)**: Run once per repo. Writes `docs/agents/` config (local issue tracker under `.scratch/`, triage labels, domain doc rules) and points `AGENTS.md` at it, with `CLAUDE.md` importing `AGENTS.md` so Claude Code and Codex read the same guidance. Ported from `setup-matt-pocock-skills`, local tracker only.
 - **[to-spec](./skills/to-spec/SKILL.md)**: Synthesize the conversation and codebase into a spec (problem, solution, user stories, implementation and testing decisions) published to the issue tracker with the `ready-for-agent` triage label. No interview.
 - **[to-tickets](./skills/to-tickets/SKILL.md)**: Break a spec, plan, or conversation into tracer-bullet tickets (vertical slices), each declaring what blocks it, and publish them to the issue tracker as one `.scratch/<feature>/issues/<NN>-<slug>.md` file per ticket. Quizzes me on the breakdown first.
 - **[implement](./skills/implement/SKILL.md)**: Build the work in a spec or tickets: fetch the ticket from the issue tracker, work test-first with `tdd` at agreed seams, run typechecks and tests as it goes, commit to the current branch, then review its own commits with `code-review` and commit any fixes.
@@ -58,7 +85,7 @@ Installed skills carry the plugin's prefix, e.g. `d2d-skills:implement`. Then ru
 
 ## How it is built
 
-- One folder per skill under `skills/`, each with a `SKILL.md`. A model-invoked skill's frontmatter (`name`, `description`) is always in context; the body loads when the skill fires.
+- One folder per skill under `skills/`, each with a `SKILL.md`. In Claude Code, a model-invoked skill's `name` and `description` are always in context. Codex CLI 0.176.0 and later list only the name by default; to include descriptions, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml`. In both, the body loads when the skill fires.
 - `agents/openai.yaml` beside each `SKILL.md` holds Codex metadata.
 - `.claude-plugin/` holds the plugin and marketplace manifests. Codex reads the same files, so there is no separate Codex manifest. Both tools find every folder under `skills/` on their own, and there is deliberately no `version`: each pushed commit is an update.
 - Model-invoked vs user-invoked, and how one skill calls another: see [.agents/invocation.md](./.agents/invocation.md).
