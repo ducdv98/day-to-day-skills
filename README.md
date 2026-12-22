@@ -44,7 +44,7 @@ Every other skill is started the same way, e.g. `d2d-skills:implement`.
 
 ## Workflow
 
-[![Workflow diagram: an idea goes through an interview, a spec and tickets to implement, with research for open facts and a prototype for open design questions; an incoming issue goes through triage; a hard bug goes to debugging](./docs/workflow.jpg)](./docs/workflow.jpg)
+[![Workflow diagram: an idea goes through an interview, a spec and tickets to implement, with research for open facts and a prototype for open design questions; an incoming issue goes through triage; a hard bug goes to debugging; code that is hard to change goes through an architecture review to a spec](./docs/workflow.jpg)](./docs/workflow.jpg)
 
 Blue skills start only when you type their name; the agent can start green ones too. Solid arrows are the usual next step, and dotted arrows are one skill calling another.
 
@@ -57,6 +57,7 @@ First, run `setup-d2d-skills` once per repo: `to-spec`, `to-tickets` and `triage
   4. `implement` builds each ticket with `tdd`, commits, reviews its own commits with `code-review`, commits any fixes, and marks the ticket done.
 - **An incoming issue:** `triage` checks the claim, interviews you if the request is vague, and labels the issue. Once it is `ready-for-agent`, pass it to `implement`. The other outcomes (`needs-info`, `ready-for-human`, `wontfix`) are not in the diagram.
 - **A hard bug or slowdown:** `debugging` builds a command that fails on the bug, finds the cause, fixes it, and calls `tdd` for the regression test.
+- **Code that is getting hard to change:** `improve-codebase-architecture` finds modules worth deepening, shows them in an HTML report, and interviews you on the one you pick. Then type `to-spec`, or `implement` for a small refactor.
 - **A fact you need from outside the repo:** `research` sends a background agent to the primary sources and leaves a cited Markdown file. Use it during `idea` or `qa-me`, or any time a decision is waiting on how something really works. Quick lookups are answered in the conversation, with no file.
 - **A design question talking won't settle:** `prototype` builds something throwaway you can click through. Use it during `idea`, or whenever a ticket raises the question, then carry the answer into the spec or ticket.
 - **Work that has to move:** `handoff` writes a document a fresh session can pick up from. Use it to switch between Claude Code and Codex, move to another directory, pass work to someone else, or split off a side task. To carry on in the same place, compacting the conversation is usually enough.
@@ -88,6 +89,7 @@ To change the diagram, edit [docs/workflow.tldraw](./docs/workflow.tldraw) in th
 - **[qa-me](./skills/qa-me/SKILL.md)**: A one-line wrapper that calls `ask-and-answer`.
 - **[idea](./skills/idea/SKILL.md)**: A wrapper that calls `ask-and-answer` and `domain-modeling`, so the interview writes the glossary and ADRs as it goes.
 - **[handoff](./skills/handoff/SKILL.md)**: Compact the conversation into one document for another session or agent: goal, git state, decisions and why, open questions, what is unverified, and which skills to use next. Points at specs, tickets and commits instead of copying them, redacts secrets, and saves to the OS temp directory unless I name another place. For another person or machine, it uses paths that work there and lists what to send along.
+- **[improve-codebase-architecture](./skills/improve-codebase-architecture/SKILL.md)**: Scan the codebase, hot spots first, for shallow modules worth deepening. Shows the candidates as before/after diagrams in one offline HTML file in the OS temp directory (`HTML-REPORT.md` has the format), then interviews me on the one I pick with `ask-and-answer` and `domain-modeling`. Changes no production code.
 
 ## How it is built
 
