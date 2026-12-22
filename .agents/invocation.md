@@ -19,6 +19,8 @@ This is about **operative** instructions: a skill's own steps telling the agent 
 
 The Skill tool takes one skill per call. A step that needs two skills is two calls, not one call with two names: say so (`Call the Skill tool twice, for "ask-and-answer" and "domain-modeling"`), not "call it with X and Y," which reads as a single call taking both.
 
+Not every harness has a Skill tool: Codex, for one, lists skills and has the model open their `SKILL.md` itself. A skill's own text is all that reaches the model at runtime, so every call carries its fallback inline: `Call the Skill tool with "ask-and-answer"; with no Skill tool, open the ask-and-answer skill's SKILL.md yourself.` For two skills: `…; with no Skill tool, open each skill's SKILL.md yourself.` Name the skill, not a path: a `../other-skill/SKILL.md` link is still the cross-folder reference ruled out above.
+
 This whole convention only holds when the named skill is **model-invoked**. A user-invoked skill can never be reached this way, full stop: per the invariant above, no other skill can call it, including by naming it to the Skill tool. When a step's precondition is a user-invoked skill (e.g. `setup-d2d-skills`), phrase it as an instruction for the human to act on: "tell the user to run `/setup-d2d-skills`", never as a Skill tool call.
 
 ## Passive vs active domain work
