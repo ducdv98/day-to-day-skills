@@ -7,6 +7,7 @@ My personal agent skills for daily work, for Claude Code. Inspired by [mattpococ
 
 - **[ask-and-answer](./skills/ask-and-answer/SKILL.md)**: Interview me about a plan or decision in rounds of numbered questions, each with a recommended answer and reasoning, until every branch is resolved.
 - **[domain-modeling](./skills/domain-modeling/SKILL.md)**: Build and sharpen a project's domain model: challenge terms, test them with scenarios, and write `GLOSSARY.md` and ADRs as decisions settle. The format rules live in side files (`GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`) that load only when needed.
+- **[codebase-design](./skills/codebase-design/SKILL.md)**: Shared vocabulary for designing deep modules (module, interface, depth, seam, adapter, leverage, locality). Side files cover deepening a cluster given its dependencies (`DEEPENING.md`) and exploring alternative interfaces with parallel sub-agents (`DESIGN-IT-TWICE.md`).
 
 **User-invoked** (only I can fire them, by typing the name)
 
@@ -32,6 +33,11 @@ skills/
     SKILL.md
     GLOSSARY-FORMAT.md
     ADR-FORMAT.md
+    agents/openai.yaml
+  codebase-design/
+    SKILL.md
+    DEEPENING.md
+    DESIGN-IT-TWICE.md
     agents/openai.yaml
   idea/
     SKILL.md
