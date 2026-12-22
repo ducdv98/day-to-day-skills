@@ -10,6 +10,7 @@ Specs and tickets for this repo live as markdown files under `.scratch/`.
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Category is optional: when an issue has one (`bug` or `enhancement`), it's a `Category:` line beside `Status:`
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
+- A finished ticket's `Status:` line reads `done`. It replaces the triage state: `done` is outside the triage roles, and triage leaves done issues alone
 
 ## Version control
 
@@ -18,6 +19,10 @@ Specs and tickets for this repo live as markdown files under `.scratch/`.
 ## When a skill says "publish to the issue tracker"
 
 Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
+
+## When a skill says "mark the ticket done"
+
+Set the ticket file's `Status:` line to `done`. If `.scratch/` is tracked in git, commit that change.
 
 ## When a skill says "fetch the relevant ticket"
 
