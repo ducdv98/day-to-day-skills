@@ -44,7 +44,7 @@ Every other skill is started the same way, e.g. `d2d-skills:implement`.
 
 ## Workflow
 
-[![Workflow diagram: an idea goes through an interview, a spec and tickets to implement, with a prototype for open design questions; an incoming issue goes through triage; a hard bug goes to debugging](./docs/workflow.jpg)](./docs/workflow.jpg)
+[![Workflow diagram: an idea goes through an interview, a spec and tickets to implement, with research for open facts and a prototype for open design questions; an incoming issue goes through triage; a hard bug goes to debugging](./docs/workflow.jpg)](./docs/workflow.jpg)
 
 Blue skills start only when you type their name; the agent can start green ones too. Solid arrows are the usual next step, and dotted arrows are one skill calling another.
 
@@ -57,7 +57,9 @@ First, run `setup-d2d-skills` once per repo: `to-spec`, `to-tickets` and `triage
   4. `implement` builds each ticket with `tdd`, commits, reviews its own commits with `code-review`, commits any fixes, and marks the ticket done.
 - **An incoming issue:** `triage` checks the claim, interviews you if the request is vague, and labels the issue. Once it is `ready-for-agent`, pass it to `implement`. The other outcomes (`needs-info`, `ready-for-human`, `wontfix`) are not in the diagram.
 - **A hard bug or slowdown:** `debugging` builds a command that fails on the bug, finds the cause, fixes it, and calls `tdd` for the regression test.
+- **A fact you need from outside the repo:** `research` sends a background agent to the primary sources and leaves a cited Markdown file. Use it during `idea` or `qa-me`, or any time a decision is waiting on how something really works. Quick lookups are answered in the conversation, with no file.
 - **A design question talking won't settle:** `prototype` builds something throwaway you can click through. Use it during `idea`, or whenever a ticket raises the question, then carry the answer into the spec or ticket.
+- **Work that has to move:** `handoff` writes a document a fresh session can pick up from. Use it to switch between Claude Code and Codex, move to another directory, pass work to someone else, or split off a side task. To carry on in the same place, compacting the conversation is usually enough.
 
 No skill can start a blue one, so you type each of those steps yourself.
 
@@ -74,6 +76,7 @@ To change the diagram, edit [docs/workflow.tldraw](./docs/workflow.tldraw) in th
 - **[code-review](./skills/code-review/SKILL.md)**: Review the changes since a fixed point (commit, branch, tag, merge-base) on two separate axes: Standards (documented repo standards plus a baseline of Fowler code smells) and Spec (does it match the originating issue or spec). Runs each axis in its own sub-agent and reports them side by side, never merged.
 - **[debugging](./skills/debugging/SKILL.md)**: Diagnosis loop for hard bugs and performance regressions: build one fast command that goes red on this bug, then minimise, hypothesise, instrument, fix, and clean up. Calls `tdd` for the regression test. Includes a script template (`scripts/hitl-loop.template.sh`) for bugs only a human can reproduce.
 - **[prototype](./skills/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question: one shareable HTML file for logic and state models, or a one-command script when the real runtime decides the answer (`LOGIC.md`), or several radically different UI variants on one route (`UI.md`). Keeps the prototype on a local `prototype/<slug>` branch and records the answer in the ticket or spec.
+- **[research](./skills/research/SKILL.md)**: Answer one narrow question from primary sources (official docs, source code, specs, first-party APIs) in a background agent, and save the findings as a Markdown file with a source for each claim and a list of what couldn't be verified. Goes under `.scratch/` unless the repo already has a place for such notes.
 
 **User-invoked** (only I can fire them, by typing the name)
 
@@ -84,6 +87,7 @@ To change the diagram, edit [docs/workflow.tldraw](./docs/workflow.tldraw) in th
 - **[triage](./skills/triage/SKILL.md)**: Ported from mattpocock/skills, local tracker only. Moves issues through the triage roles (`bug`, `enhancement`, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) and writes agent briefs.
 - **[qa-me](./skills/qa-me/SKILL.md)**: A one-line wrapper that calls `ask-and-answer`.
 - **[idea](./skills/idea/SKILL.md)**: A wrapper that calls `ask-and-answer` and `domain-modeling`, so the interview writes the glossary and ADRs as it goes.
+- **[handoff](./skills/handoff/SKILL.md)**: Compact the conversation into one document for another session or agent: goal, git state, decisions and why, open questions, what is unverified, and which skills to use next. Points at specs, tickets and commits instead of copying them, redacts secrets, and saves to the OS temp directory unless I name another place. For another person or machine, it uses paths that work there and lists what to send along.
 
 ## How it is built
 
@@ -102,5 +106,5 @@ To change this diagram, edit [docs/skills.tldraw](./docs/skills.tldraw) the same
 2. Make `name:` match the folder name.
 3. Choose the invocation: model-invoked (trigger-rich description) or user-invoked (`disable-model-invocation: true`).
 4. Add `agents/openai.yaml`, with the `policy` block for user-invoked skills.
-5. Run `claude plugin validate .` and check the skill is listed. The missing-version and `CLAUDE.md` warnings are expected.
+5. Run `claude plugin validate .` and check the skill is listed. The missing-version, `CLAUDE.md` and missing-icon warnings are expected. Don't use skill-creator's `quick_validate.py` for user-invoked skills: it rejects `disable-model-invocation`, which Claude Code needs to keep them user-only.
 6. Install or update the plugin, restart, and test on more than one model.
