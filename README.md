@@ -10,15 +10,17 @@ My personal agent skills for daily work, for Claude Code. Inspired by [mattpococ
 
 **User-invoked** (only I can fire them, by typing the name)
 
+- **[setup-d2d-skills](./skills/setup-d2d-skills/SKILL.md)**: Run once per repo. Writes `docs/agents/` config (local issue tracker under `.scratch/`, triage labels, domain doc rules) and points `CLAUDE.md` / `AGENTS.md` at it. Ported from `setup-matt-pocock-skills`, local tracker only.
+- **[to-spec](./skills/to-spec/SKILL.md)**: Synthesize the conversation and codebase into a spec (problem, solution, user stories, implementation and testing decisions) published to the issue tracker with the `ready-for-agent` triage label. No interview.
+- **[triage](./skills/triage/SKILL.md)**: Copied from mattpocock/skills. Moves issues and PRs through the triage roles (`bug`, `enhancement`, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) and writes agent briefs.
 - **[qa-me](./skills/qa-me/SKILL.md)**: A one-line wrapper that calls `ask-and-answer`.
 - **[idea](./skills/idea/SKILL.md)**: A wrapper that calls `ask-and-answer` and `domain-modeling`, so the interview writes the glossary and ADRs as it goes.
 
 ## How it is built
 
-- One folder per skill under `skills/`, each with a `SKILL.md`. The frontmatter (`name`, `description`) is always in context; the body loads when the skill fires.
-- **Model-invoked skills** hold the real discipline. Their `description` carries the trigger phrases.
-- **User-invoked skills** set `disable-model-invocation: true`, have a short human-facing description, and only forward to a model-invoked skill with "Call the Skill tool with ...". A user-invoked skill never calls another user-invoked one.
-- `agents/openai.yaml` beside each `SKILL.md` holds Codex metadata. User-invoked skills add `policy.allow_implicit_invocation: false` to match `disable-model-invocation`.
+- One folder per skill under `skills/`, each with a `SKILL.md`. A model-invoked skill's frontmatter (`name`, `description`) is always in context; the body loads when the skill fires.
+- `agents/openai.yaml` beside each `SKILL.md` holds Codex metadata.
+- Model-invoked vs user-invoked, and how one skill calls another: see [.agents/invocation.md](./.agents/invocation.md).
 
 ```
 skills/
@@ -33,8 +35,22 @@ skills/
   idea/
     SKILL.md
     agents/openai.yaml
+  triage/
+    SKILL.md
+    AGENT-BRIEF.md
+    OUT-OF-SCOPE.md
+    agents/openai.yaml
+  to-spec/
+    SKILL.md
+    agents/openai.yaml
   qa-me/
     SKILL.md
+    agents/openai.yaml
+  setup-d2d-skills/
+    SKILL.md
+    issue-tracker-local.md
+    triage-labels.md
+    domain.md
     agents/openai.yaml
 ```
 
