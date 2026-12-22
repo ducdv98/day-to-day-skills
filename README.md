@@ -1,6 +1,40 @@
 # day-to-day-skills
 
-My personal agent skills for daily work, for Claude Code. Inspired by [mattpocock/skills](https://github.com/mattpocock/skills) with customizations for my own workflow.
+My personal agent skills for daily work, for Claude Code and Codex. Inspired by [mattpocock/skills](https://github.com/mattpocock/skills) with customizations for my own workflow.
+
+## Install
+
+The repo is a plugin (`d2d-skills`) and its own marketplace (`ducdv98`).
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add ducdv98/day-to-day-skills
+claude plugin install d2d-skills@ducdv98
+```
+
+Update, then restart Claude Code:
+
+```bash
+claude plugin marketplace update ducdv98
+claude plugin update d2d-skills@ducdv98
+```
+
+**Codex**
+
+```bash
+codex plugin marketplace add ducdv98/day-to-day-skills
+codex plugin add d2d-skills@ducdv98
+```
+
+Update, then start a new session:
+
+```bash
+codex plugin marketplace upgrade ducdv98
+```
+
+Installed skills carry the plugin's prefix, e.g. `d2d-skills:implement`. Then run `setup-d2d-skills` once in each repo you work in.
+
 ## Skills
 
 **Model-invoked** (the agent can fire them from their description; you can also type them)
@@ -26,6 +60,7 @@ My personal agent skills for daily work, for Claude Code. Inspired by [mattpococ
 
 - One folder per skill under `skills/`, each with a `SKILL.md`. A model-invoked skill's frontmatter (`name`, `description`) is always in context; the body loads when the skill fires.
 - `agents/openai.yaml` beside each `SKILL.md` holds Codex metadata.
+- `.claude-plugin/` holds the plugin and marketplace manifests. Codex reads the same files, so there is no separate Codex manifest. Both tools find every folder under `skills/` on their own, and there is deliberately no `version`: each pushed commit is an update.
 - Model-invoked vs user-invoked, and how one skill calls another: see [.agents/invocation.md](./.agents/invocation.md).
 
 ```
@@ -89,4 +124,5 @@ skills/
 2. Make `name:` match the folder name.
 3. Choose the invocation: model-invoked (trigger-rich description) or user-invoked (`disable-model-invocation: true`).
 4. Add `agents/openai.yaml`, with the `policy` block for user-invoked skills.
-5. Link it, restart, and test on more than one model.
+5. Run `claude plugin validate .` and check the skill is listed. The missing-version and `CLAUDE.md` warnings are expected.
+6. Install or update the plugin, restart, and test on more than one model.

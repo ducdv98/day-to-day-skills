@@ -1,0 +1,16 @@
+{
+  "name": "ducdv98",
+  "owner": {
+    "name": "ducdv98",
+    "url": "https://github.com/ducdv98"
+  },
+  "description": "Day-to-day engineering skills for coding agents.",
+  "plugins": [
+    {
+      "name": "d2d-skills",
+      "source": "./",
+      "description": "Day-to-day engineering skills: planning interviews, specs and tickets, TDD, debugging, code review and domain modeling.",
+      "category": "engineering"
+    }
+  ]
+}

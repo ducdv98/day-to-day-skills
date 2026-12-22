@@ -1,0 +1,11 @@
+{
+  "name": "d2d-skills",
+  "description": "Day-to-day engineering skills: planning interviews, specs and tickets, TDD, debugging, code review and domain modeling.",
+  "author": {
+    "name": "ducdv98",
+    "url": "https://github.com/ducdv98"
+  },
+  "homepage": "https://github.com/ducdv98/day-to-day-skills",
+  "repository": "https://github.com/ducdv98/day-to-day-skills",
+  "license": "MIT"
+}
