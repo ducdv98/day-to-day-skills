@@ -8,15 +8,12 @@ Specs and tickets for this repo live as markdown files under `.scratch/`.
 - The spec is `.scratch/<feature-slug>/spec.md`
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
+- Category is optional: when an issue has one (`bug` or `enhancement`), it's a `Category:` line beside `Status:`
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
 ## Version control
 
 **`.scratch/` tracked in git: yes.** _(Set to `no` if `.scratch/` is listed in `.gitignore`; specs and tickets then stay on this machine only.)_
-
-## Pull requests as a triage surface
-
-**PRs as a request surface: no.** A local tracker has no PRs.
 
 ## When a skill says "publish to the issue tracker"
 

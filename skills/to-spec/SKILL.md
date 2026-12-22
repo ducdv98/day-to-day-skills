@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Synthesize what is already known into a spec. Do NOT interview the user. If a gap blocks the spec, list it under Further Notes instead of stalling, or point the user to `ask-and-answer`.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-d2d-skills`.
+Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md` before you start. If either file is missing, stop and tell the user to run `/setup-d2d-skills`.
 
 ## Process
 

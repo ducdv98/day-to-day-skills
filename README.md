@@ -12,7 +12,8 @@ My personal agent skills for daily work, for Claude Code. Inspired by [mattpococ
 
 - **[setup-d2d-skills](./skills/setup-d2d-skills/SKILL.md)**: Run once per repo. Writes `docs/agents/` config (local issue tracker under `.scratch/`, triage labels, domain doc rules) and points `CLAUDE.md` / `AGENTS.md` at it. Ported from `setup-matt-pocock-skills`, local tracker only.
 - **[to-spec](./skills/to-spec/SKILL.md)**: Synthesize the conversation and codebase into a spec (problem, solution, user stories, implementation and testing decisions) published to the issue tracker with the `ready-for-agent` triage label. No interview.
-- **[triage](./skills/triage/SKILL.md)**: Copied from mattpocock/skills. Moves issues and PRs through the triage roles (`bug`, `enhancement`, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) and writes agent briefs.
+- **[to-tickets](./skills/to-tickets/SKILL.md)**: Break a spec, plan, or conversation into tracer-bullet tickets (vertical slices), each declaring what blocks it, and publish them to the issue tracker as one `.scratch/<feature>/issues/<NN>-<slug>.md` file per ticket. Quizzes me on the breakdown first.
+- **[triage](./skills/triage/SKILL.md)**: Ported from mattpocock/skills, local tracker only. Moves issues through the triage roles (`bug`, `enhancement`, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) and writes agent briefs.
 - **[qa-me](./skills/qa-me/SKILL.md)**: A one-line wrapper that calls `ask-and-answer`.
 - **[idea](./skills/idea/SKILL.md)**: A wrapper that calls `ask-and-answer` and `domain-modeling`, so the interview writes the glossary and ADRs as it goes.
 
@@ -41,6 +42,9 @@ skills/
     OUT-OF-SCOPE.md
     agents/openai.yaml
   to-spec/
+    SKILL.md
+    agents/openai.yaml
+  to-tickets/
     SKILL.md
     agents/openai.yaml
   qa-me/
