@@ -44,7 +44,7 @@ Every other skill is started the same way, e.g. `d2d-skills:implement`.
 
 ## Workflow
 
-[![Workflow diagram: an idea goes through an interview, a spec and tickets to implement; an incoming issue goes through triage; a hard bug goes to debugging](./docs/workflow.jpg)](./docs/workflow.jpg)
+[![Workflow diagram: an idea goes through an interview, a spec and tickets to implement, with a prototype for open design questions; an incoming issue goes through triage; a hard bug goes to debugging](./docs/workflow.jpg)](./docs/workflow.jpg)
 
 Blue skills start only when you type their name; the agent can start green ones too. Solid arrows are the usual next step, and dotted arrows are one skill calling another.
 
@@ -57,6 +57,7 @@ First, run `setup-d2d-skills` once per repo: `to-spec`, `to-tickets` and `triage
   4. `implement` builds each ticket with `tdd`, commits, reviews its own commits with `code-review`, commits any fixes, and marks the ticket done.
 - **An incoming issue:** `triage` checks the claim, interviews you if the request is vague, and labels the issue. Once it is `ready-for-agent`, pass it to `implement`. The other outcomes (`needs-info`, `ready-for-human`, `wontfix`) are not in the diagram.
 - **A hard bug or slowdown:** `debugging` builds a command that fails on the bug, finds the cause, fixes it, and calls `tdd` for the regression test.
+- **A design question talking won't settle:** `prototype` builds something throwaway you can click through. Use it during `idea`, or whenever a ticket raises the question, then carry the answer into the spec or ticket.
 
 No skill can start a blue one, so you type each of those steps yourself.
 
@@ -72,6 +73,7 @@ To change the diagram, edit [docs/workflow.tldraw](./docs/workflow.tldraw) in th
 - **[tdd](./skills/tdd/SKILL.md)**: Test-driven development in red → green slices and integration coverage for existing behavior, both at agreed public seams. Covers what a good test is, the anti-patterns (implementation-coupled, tautological, mock drift, horizontal slicing), and side files for test examples (`tests.md`) and when to mock (`mocking.md`). Calls `codebase-design` when the interface shape is in question.
 - **[code-review](./skills/code-review/SKILL.md)**: Review the changes since a fixed point (commit, branch, tag, merge-base) on two separate axes: Standards (documented repo standards plus a baseline of Fowler code smells) and Spec (does it match the originating issue or spec). Runs each axis in its own sub-agent and reports them side by side, never merged.
 - **[debugging](./skills/debugging/SKILL.md)**: Diagnosis loop for hard bugs and performance regressions: build one fast command that goes red on this bug, then minimise, hypothesise, instrument, fix, and clean up. Calls `tdd` for the regression test. Includes a script template (`scripts/hitl-loop.template.sh`) for bugs only a human can reproduce.
+- **[prototype](./skills/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question: one shareable HTML file for logic and state models, or a one-command script when the real runtime decides the answer (`LOGIC.md`), or several radically different UI variants on one route (`UI.md`). Keeps the prototype on a local `prototype/<slug>` branch and records the answer in the ticket or spec.
 
 **User-invoked** (only I can fire them, by typing the name)
 
@@ -90,60 +92,9 @@ To change the diagram, edit [docs/workflow.tldraw](./docs/workflow.tldraw) in th
 - `.claude-plugin/` holds the plugin and marketplace manifests. Codex reads the same files, so there is no separate Codex manifest. Both tools find every folder under `skills/` on their own, and there is deliberately no `version`: each pushed commit is an update.
 - Model-invoked vs user-invoked, and how one skill calls another: see [.agents/invocation.md](./.agents/invocation.md).
 
-```
-skills/
-  ask-and-answer/
-    SKILL.md
-    agents/openai.yaml
-  domain-modeling/
-    SKILL.md
-    GLOSSARY-FORMAT.md
-    ADR-FORMAT.md
-    agents/openai.yaml
-  codebase-design/
-    SKILL.md
-    DEEPENING.md
-    DESIGN-IT-TWICE.md
-    agents/openai.yaml
-  tdd/
-    SKILL.md
-    tests.md
-    mocking.md
-    agents/openai.yaml
-  code-review/
-    SKILL.md
-    agents/openai.yaml
-  debugging/
-    SKILL.md
-    scripts/hitl-loop.template.sh
-    agents/openai.yaml
-  idea/
-    SKILL.md
-    agents/openai.yaml
-  triage/
-    SKILL.md
-    AGENT-BRIEF.md
-    OUT-OF-SCOPE.md
-    agents/openai.yaml
-  to-spec/
-    SKILL.md
-    agents/openai.yaml
-  to-tickets/
-    SKILL.md
-    agents/openai.yaml
-  implement/
-    SKILL.md
-    agents/openai.yaml
-  qa-me/
-    SKILL.md
-    agents/openai.yaml
-  setup-d2d-skills/
-    SKILL.md
-    issue-tracker-local.md
-    triage-labels.md
-    domain.md
-    agents/openai.yaml
-```
+[![Skill folders grouped by who can start them, each listing the files it has besides SKILL.md and agents/openai.yaml](./docs/skills.jpg)](./docs/skills.jpg)
+
+To change this diagram, edit [docs/skills.tldraw](./docs/skills.tldraw) the same way and export it over `docs/skills.jpg`.
 
 ## Adding a skill
 
